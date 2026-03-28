@@ -5,6 +5,7 @@ import com.demo.agent.nodes.IntakeNode;
 import com.demo.agent.nodes.ResponseNode;
 import com.demo.agent.state.CardSupportState;
 import org.bsc.langgraph4j.CompiledGraph;
+import org.bsc.langgraph4j.GraphRepresentation;
 import org.bsc.langgraph4j.StateGraph;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,7 +26,7 @@ import static org.bsc.langgraph4j.action.AsyncNodeAction.node_async;
 public class CardSupportGraph {
 
     @Bean
-    public CompiledGraph<CardSupportState> compiledGraph(
+    public StateGraph<CardSupportState> stateGraph(
             IntakeNode intakeNode,
             AnalystNode analystNode,
             ResponseNode responseNode) throws Exception {
@@ -37,7 +38,18 @@ public class CardSupportGraph {
                 .addEdge(START,      "intake")
                 .addEdge("intake",   "analyst")
                 .addEdge("analyst",  "response")
-                .addEdge("response", END)
-                .compile();
+                .addEdge("response", END);
+    }
+
+    @Bean
+    public CompiledGraph<CardSupportState> compiledGraph(StateGraph<CardSupportState> stateGraph) throws Exception {
+        return stateGraph.compile();
+    }
+
+    @Bean
+    public String graphMermaid(CompiledGraph<CardSupportState> compiledGraph) throws Exception {
+        return compiledGraph
+                .getGraph(GraphRepresentation.Type.MERMAID, "Card Support Graph", false)
+                .content();
     }
 }

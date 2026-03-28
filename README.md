@@ -43,7 +43,13 @@
                                                                                                                                                                          
   START → [IntakeNode] → [AnalystNode] → [ResponseNode] → END
                                                                                                                                                                            
-  All nodes are async and share a single CardSupportState object that accumulates data across the pipeline.                                                                
+  All nodes are async and share a single CardSupportState object that accumulates data across the pipeline.
+
+  To visualize the graph:
+  
+  curl http://localhost:8080/agent/graph
+
+  Then paste the output into https://mermaid.live to render the diagram.
                                                                                                                                                                            
 
 

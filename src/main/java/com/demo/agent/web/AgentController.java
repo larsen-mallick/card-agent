@@ -2,7 +2,9 @@ package com.demo.agent.web;
 
 import com.demo.agent.state.CardSupportState;
 import org.bsc.langgraph4j.CompiledGraph;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -20,9 +22,16 @@ import java.util.Map;
 public class AgentController {
 
     private final CompiledGraph<CardSupportState> compiledGraph;
+    private final String graphMermaid;
 
-    public AgentController(CompiledGraph<CardSupportState> compiledGraph) {
+    public AgentController(CompiledGraph<CardSupportState> compiledGraph, String graphMermaid) {
         this.compiledGraph = compiledGraph;
+        this.graphMermaid = graphMermaid;
+    }
+
+    @GetMapping(value = "/graph", produces = MediaType.TEXT_PLAIN_VALUE)
+    public ResponseEntity<String> graph() {
+        return ResponseEntity.ok(graphMermaid);
     }
 
     @PostMapping("/query")
